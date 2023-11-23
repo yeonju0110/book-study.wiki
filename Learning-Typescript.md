@@ -32,3 +32,8 @@ import * as activists from "./activists.json";
 
 console.log(`${activists.length} activists`);
 ```
+
+## 13.5.2 tsconfing - target
+- target을 적어도 "es2019" 이상으로 지정하지 않을 이유가 없음
+  - 2022년 전 세계 사용자의 0.1% 이상을 서비스하는 브라우저의 모든 배포 버전이 최소한 ECMA 스크립트 2019 ~ 2021을 지원하기 때문.
+  - LTS 지원 버전의 Node.js도 ECMA스크립트 2021을 지원함
