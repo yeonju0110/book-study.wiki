@@ -37,3 +37,23 @@ console.log(`${activists.length} activists`);
 - target을 적어도 "es2019" 이상으로 지정하지 않을 이유가 없음
   - 2022년 전 세계 사용자의 0.1% 이상을 서비스하는 브라우저의 모든 배포 버전이 최소한 ECMA 스크립트 2019 ~ 2021을 지원하기 때문.
   - LTS 지원 버전의 Node.js도 ECMA스크립트 2021을 지원함
+
+## 15.1.1 type operations - 매핑된 타입
+- 각 멤버에 전부 | null 을 추가하는 법
+```ts
+  interface BirdVariants {
+    dove: string;
+    eagle: boolean;
+  }
+
+  type NullableBirdVariants = {
+    [K in keyof BirdVariants]: BirdVariants[K] | null;
+  };
+
+  //   다음과 같음:
+  //   {
+  //     dove: string | null;
+  //     eagle: boolean | null;
+  //   }
+}
+```
