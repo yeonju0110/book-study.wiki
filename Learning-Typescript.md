@@ -58,3 +58,32 @@ console.log(`${activists.length} activists`);
 }
 ```
 - 유틸리티 타입 확인해보기 (https://www.typescriptlang.org/docs/handbook/utility-types.html)
+
+## 15.3 never
+1. 교차, 유니언 타입
+```ts
+type NeverIntersection = never & string; // type: never
+type NeverUnion = never | string; // type: string
+```
+2. 조건부 타입
+```ts
+type OnlyStrings<T> = T extends string ? T : never;
+
+type RedOrBlue = OnlyStrings<"red" | "blue" | 0 | false>; // "red" | "blue" 가 됨
+```
+3. 매핑된 타입
+```ts
+type OnlyStringProperties<T> = {
+  [K in keyof T]: T[K] extends string ? K : never;
+}[keyof T];
+//   [keyof T]로 해당 타입의 멤버를 요청 -> 모든 매핑된 타입의 결과 유니언이 생성 => never는 필터링
+
+interface AllEventData {
+  participants: string[];
+  location: string;
+  name: string;
+  year: number;
+}
+
+type OnlyStringEventData = OnlyStringProperties<AllEventData>; // "location" | "name"
+```
