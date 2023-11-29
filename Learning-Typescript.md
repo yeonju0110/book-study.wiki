@@ -57,3 +57,4 @@ console.log(`${activists.length} activists`);
   //   }
 }
 ```
+- 유틸리티 타입 확인해보기 (https://www.typescriptlang.org/docs/handbook/utility-types.html)
